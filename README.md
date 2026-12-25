@@ -11,7 +11,16 @@ A free, open-source Dynamic Island for your desktop's top edge — live activiti
 
 ![YANA Rust notch expanding to Now Playing](docs/assets/demo.gif)
 
-*Demo: generated illustration with seeded dummy data — not a screen capture. Real screenshots are captured on Windows/macOS (see `docs/screenshots/`).*
+*The GIF above is a generated illustration with seeded dummy data — not a screen capture. A real capture is coming; see below.*
+
+## Real capture coming / how to record
+
+The island is a Windows/macOS overlay, so the demo must be recorded on a real desktop running the actual build — no mock-up will be passed off as footage. To record it yourself on Windows (30–45 s):
+
+1. Build: `cargo build --target x86_64-pc-windows-gnu --release` (or MSVC on Windows).
+2. Install ffmpeg if needed: `winget install --id Gyan.FFmpeg -e`.
+3. Run the bundled recorder from the Titan record kit: `powershell -ExecutionPolicy Bypass -File .\RECORD.ps1 -App yana` — it launches `yana-rust.exe`, records the desktop via ffmpeg `gdigrab`, and prompts the interaction steps (hover the island, start a Pomodoro, trigger the volume HUD).
+4. It outputs `captures\yana-real-<timestamp>.mp4` + `.gif` (palette two-pass). Drop them in `docs/assets/` as `demo-real.*` via PR and this section gets replaced by the real footage.
 
 > [!NOTE]
 > Clean-room Rust reimplementation **inspired by** [veaceslavmafteiaevoluta/yana](https://github.com/veaceslavmafteiaevoluta/yana) (macOS, Swift/SwiftUI, MIT) — full credit to the upstream project for the concept. No code, assets or text were copied; feature/UX concepts were reimplemented from scratch. Unlike the original, this runs on **Windows and macOS** (virtual notch on any display); Linux is best-effort.

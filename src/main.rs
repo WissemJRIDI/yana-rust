@@ -3,6 +3,8 @@
 //! animates (spring), so there is no window-resize flicker. All geometry
 //! in egui logical points (DPI-correct). Background pollers feed the UI
 //! over a channel; the UI thread never shells out.
+
+#![cfg_attr(windows, windows_subsystem = "windows")]
 mod app;
 mod i18n;
 mod model;
